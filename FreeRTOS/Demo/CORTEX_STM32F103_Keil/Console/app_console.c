@@ -1,3 +1,4 @@
+#include "app_watchdog.h"
 #include "app_console.h"
 #include "queue.h"
 #include "stm32f10x_lib.h"
@@ -84,7 +85,7 @@ static void ConsoleTask(void *parameter)
     EnableReceive();
     for (;;)
     {
-        if (xQueueReceive(s_rx_queue, &item, portMAX_DELAY) == pdPASS)
+        if (xQueueReceive(s_rx_queue, &item, pdMS_TO_TICKS(100U)) == pdPASS)
         {
             if (item.generation != generation)
             {
@@ -103,6 +104,7 @@ static void ConsoleTask(void *parameter)
                 vTaskDelay(1); /* Bound work under sustained input. */
             }
         }
+        App_Watchdog_Report(WDG_TASK_CONSOLE);
         g_console_stack_free = uxTaskGetStackHighWaterMark(NULL);
     }
 }
@@ -136,3 +138,4 @@ BaseType_t App_Console_Receive(ConsoleCommand *out, TickType_t wait)
     if ((out == NULL) || (s_command_queue == NULL)) return pdFAIL;
     return xQueueReceive(s_command_queue, out, wait);
 }
+

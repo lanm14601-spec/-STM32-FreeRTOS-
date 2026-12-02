@@ -1,3 +1,4 @@
+#include "app_watchdog.h"
 #include "app_display.h"
 #include "display_view.h"
 #include "oled_text.h"
@@ -146,6 +147,7 @@ static void DisplayTask(void *parameter)
             ++g_display_errors;
         }
         g_display_stack_free = uxTaskGetStackHighWaterMark(NULL);
+        App_Watchdog_Report(WDG_TASK_DISPLAY);
         WaitForRefresh((ready != 0U) ? OLED_REFRESH_PAUSE_MS : OLED_RETRY_MS, ready);
     }
 }
@@ -162,5 +164,6 @@ int App_Display_Create(void)
     }
     return 0;
 }
+
 
 

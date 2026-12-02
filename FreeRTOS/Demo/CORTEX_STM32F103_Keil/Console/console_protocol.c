@@ -59,29 +59,12 @@ static uint8_t Parse(char *line, ConsoleCommand *out)
         else if (strcmp(tokens[0], "STATUS") == 0) out->kind = CMD_STATUS;
         else { out->kind = CMD_PAGE; out->value = 1U; }
     }
-    else if (strcmp(tokens[0], "LOG") == 0)
+    else if (strcmp(tokens[0], "PAGE") == 0)
     {
         if (count != 2U) return 1U;
-        if (strcmp(tokens[1], "ON") == 0) out->value = 1U;
-        else if (strcmp(tokens[1], "OFF") == 0) out->value = 0U;
-        else return 1U;
-        out->kind = CMD_LOG;
-    }
-    else if ((strcmp(tokens[0], "PAGE") == 0) || (strcmp(tokens[0], "PERIOD") == 0))
-    {
-        if (count != 2U) return 1U;
-        if (!Number(tokens[1], &value)) { out->error = CONSOLE_RANGE; return 1U; }
-        if (strcmp(tokens[0], "PAGE") == 0)
-        {
-            if ((value < 1U) || (value > 3U)) { out->error = CONSOLE_RANGE; return 1U; }
-            out->kind = CMD_PAGE;
-        }
-        else
-        {
-            if ((value < CONSOLE_MIN_PERIOD_MS) || (value > CONSOLE_MAX_PERIOD_MS))
-                { out->error = CONSOLE_RANGE; return 1U; }
-            out->kind = CMD_PERIOD;
-        }
+        if (!Number(tokens[1], &value) || (value < 1U) || (value > 3U))
+            { out->error = CONSOLE_RANGE; return 1U; }
+        out->kind = CMD_PAGE;
         out->value = value;
     }
     else { out->error = CONSOLE_UNKNOWN; return 1U; }
@@ -145,3 +128,4 @@ const char *Console_ErrorName(ConsoleError error)
     default: return "UNKNOWN_ERROR";
     }
 }
+

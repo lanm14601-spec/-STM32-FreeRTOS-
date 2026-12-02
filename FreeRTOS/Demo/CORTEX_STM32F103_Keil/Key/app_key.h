@@ -15,6 +15,9 @@ int App_Key_Create(void);
 BaseType_t App_Key_IsReady(void);
 /* Single consumer: DisplayTask. Removes an event (unlike sensor Peek APIs). */
 BaseType_t App_Key_Receive(KeyEvent *out, TickType_t wait_ticks);
+extern volatile uint32_t g_key_pressed;
+extern volatile uint32_t g_key_armed;
+extern volatile uint32_t g_key_scan_count;
 extern volatile uint32_t g_key_events;
 extern volatile uint32_t g_key_dropped;
 extern volatile uint32_t g_key_scan_gaps;
@@ -23,3 +26,4 @@ extern volatile UBaseType_t g_key_stack_free;
 
 
 #endif
+

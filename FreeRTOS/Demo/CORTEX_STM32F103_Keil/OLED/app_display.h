@@ -21,5 +21,3 @@ extern volatile uint32_t g_display_frames;
 extern volatile uint32_t g_display_errors;
 extern volatile UBaseType_t g_display_stack_free;
 #endif
-
-

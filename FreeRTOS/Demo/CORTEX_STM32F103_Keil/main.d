@@ -23,6 +23,8 @@
 .\main.o: .\Console\app_console.h
 .\main.o: .\Console\console_protocol.h
 .\main.o: .\Console\console_config.h
+.\main.o: .\Watchdog\app_watchdog.h
+.\main.o: .\Watchdog\watchdog_health.h
 .\main.o: ..\..\Source\include\semphr.h
 .\main.o: .\STM32F10xFWLib\inc\stm32f10x_it.h
 .\main.o: .\STM32F10xFWLib\inc\stm32f10x_lib.h

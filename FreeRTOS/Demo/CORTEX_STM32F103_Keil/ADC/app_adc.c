@@ -1,3 +1,4 @@
+#include "app_watchdog.h"
 #include <stdio.h>
 #include <string.h>
 #include "app_adc.h"
@@ -138,6 +139,7 @@ static void AdcTask(void *parameter)
         /* Length MUST remain 1 when using xQueueOverwrite(). */
         (void)xQueueOverwrite(s_queue, &sample);
         g_adc_stack_free = uxTaskGetStackHighWaterMark(NULL);
+        App_Watchdog_Report(WDG_TASK_ADC);
         vTaskDelayUntil(&last_wake, pdMS_TO_TICKS(ADC_PERIOD_MS));
     }
 }
@@ -173,8 +175,6 @@ static void PrintDhtLatest(void)
     }
 }
 
-static uint8_t s_log_enabled = 1U;
-static uint32_t s_log_period_ms = CONSOLE_DEFAULT_PERIOD_MS;
 
 static void PrintStatus(void)
 {
@@ -224,14 +224,19 @@ static void PrintStatus(void)
            (unsigned long)g_key_events,
            (unsigned long)g_key_dropped,
            (unsigned long)g_key_scan_gaps);
-    printf("console=V0.9 ready=%lu rx=%lu rxdrop=%lu hwerr=%lu cmd=%lu cmddrop=%lu\r\n",
+    printf("console=V1.1 ready=%lu rx=%lu rxdrop=%lu hwerr=%lu cmd=%lu cmddrop=%lu\r\n",
            (unsigned long)g_console_ready, (unsigned long)g_console_rx_bytes,
            (unsigned long)g_console_rx_dropped, (unsigned long)g_console_uart_errors,
            (unsigned long)g_console_commands, (unsigned long)g_console_command_dropped);
-    printf("log=%u period=%lums req=%lu applied=%lu up=%lus\r\n",
-           (unsigned int)s_log_enabled, (unsigned long)s_log_period_ms,
+    printf("req=%lu applied=%lu up=%lus\r\n",
            (unsigned long)g_display_requests, (unsigned long)g_display_applied,
            (unsigned long)(xTaskGetTickCount() / configTICK_RATE_HZ));
+    printf("wdg=%lu state=%lu feeds=%lu seen=0x%02lX fault=0x%02lX stack=%lu\r\n",
+           (unsigned long)g_watchdog_enabled, (unsigned long)g_watchdog_state,
+           (unsigned long)g_watchdog_feed_count, (unsigned long)g_watchdog_seen_mask,
+           (unsigned long)g_watchdog_fault_mask, (unsigned long)g_watchdog_stack_free);
+    printf("reset_flags=0x%08lX iwdg_reset=%lu\r\n",
+           (unsigned long)g_watchdog_reset_flags, (unsigned long)g_watchdog_iwdg_reset);
     printf("heap=%lu stack:adc=%lu dht=%lu key=%lu oled=%lu console=%lu monitor=%lu\r\n",
            (unsigned long)xPortGetFreeHeapSize(),
            (unsigned long)g_adc_stack_free, (unsigned long)g_dht_stack_free,
@@ -246,8 +251,7 @@ static void HandleCommand(const ConsoleCommand *cmd)
     case CMD_HELP:
         printf("BEGIN HELP %lu\r\n", (unsigned long)cmd->id);
         printf("HELP | STATUS | PAGE 1..3 | HOME\r\n");
-        printf("LOG ON/OFF | PERIOD 200..10000 (ms)\r\n");
-        printf("ASCII, end with CR/LF. Settings reset at reboot.\r\n");
+        printf("V1.1 IWDG; ASCII, end with CR/LF.\r\n");
         printf("END HELP %lu\r\n", (unsigned long)cmd->id);
         break;
     case CMD_STATUS:
@@ -262,16 +266,6 @@ static void HandleCommand(const ConsoleCommand *cmd)
         else
             printf("ERR %lu DISPLAY_BUSY\r\n", (unsigned long)cmd->id);
         break;
-    case CMD_LOG:
-        s_log_enabled = (uint8_t)cmd->value;
-        printf("OK %lu LOG %s\r\n", (unsigned long)cmd->id,
-               s_log_enabled ? "ON" : "OFF");
-        break;
-    case CMD_PERIOD:
-        s_log_period_ms = cmd->value;
-        printf("OK %lu PERIOD %lu\r\n", (unsigned long)cmd->id,
-               (unsigned long)s_log_period_ms);
-        break;
     case CMD_ERROR:
         printf("ERR %lu %s\r\n", (unsigned long)cmd->id,
                Console_ErrorName(cmd->error));
@@ -285,36 +279,15 @@ static void HandleCommand(const ConsoleCommand *cmd)
 static void MonitorTask(void *parameter)
 {
     ConsoleCommand command;
-    TickType_t last_report;
-    TickType_t elapsed;
-    TickType_t period;
-    TickType_t wait;
     (void)parameter;
-    printf("BOOT V0.9 UART 115200 8N1; send HELP with CR/LF\r\n");
-    last_report = xTaskGetTickCount();
+    printf("BOOT V1.1 IWDG; UART 115200 8N1; send HELP with CR/LF\r\n");
     for (;;)
     {
-        period = pdMS_TO_TICKS(s_log_period_ms);
-        elapsed = (TickType_t)(xTaskGetTickCount() - last_report);
-        if ((s_log_enabled != 0U) && (elapsed >= period))
-        {
-            printf("BEGIN TELEMETRY\r\n");
-            PrintStatus();
-            printf("END TELEMETRY\r\n");
-            /* No catch-up flood after a slow output or a command burst. */
-            last_report = xTaskGetTickCount();
-        }
+        if (App_Console_Receive(&command, pdMS_TO_TICKS(500U)) == pdPASS)
+            HandleCommand(&command);
+        App_Watchdog_Report(WDG_TASK_MONITOR);
         g_monitor_stack_free = uxTaskGetStackHighWaterMark(NULL);
         g_heap_free = xPortGetFreeHeapSize();
-        elapsed = (TickType_t)(xTaskGetTickCount() - last_report);
-        wait = (elapsed >= period) ? 0U : (TickType_t)(period - elapsed);
-        if (s_log_enabled == 0U) wait = pdMS_TO_TICKS(500U);
-        if (App_Console_Receive(&command, wait) == pdPASS)
-        {
-            HandleCommand(&command);
-            if ((command.kind == CMD_LOG) || (command.kind == CMD_PERIOD))
-                last_report = xTaskGetTickCount();
-        }
     }
 }
 
@@ -362,5 +335,6 @@ BaseType_t App_ADC_GetLatest(AdcSample_t *out)
      */
     return xQueuePeek(s_queue, out, 0);
 }
+
 
 

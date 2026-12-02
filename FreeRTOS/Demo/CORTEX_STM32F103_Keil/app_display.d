@@ -1,5 +1,5 @@
 .\app_display.o: OLED\app_display.c
-.\app_display.o: OLED\app_display.h
+.\app_display.o: .\Watchdog\app_watchdog.h
 .\app_display.o: ..\..\Source\include\FreeRTOS.h
 .\app_display.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\stddef.h
 .\app_display.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\stdint.h
@@ -11,6 +11,8 @@
 .\app_display.o: ..\..\Source\include\mpu_wrappers.h
 .\app_display.o: ..\..\Source\include\task.h
 .\app_display.o: ..\..\Source\include\list.h
+.\app_display.o: .\Watchdog\watchdog_health.h
+.\app_display.o: OLED\app_display.h
 .\app_display.o: OLED\bsp_oled_bus.h
 .\app_display.o: OLED\ui_navigation.h
 .\app_display.o: .\Key\key_logic.h

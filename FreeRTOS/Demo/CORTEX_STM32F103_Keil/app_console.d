@@ -1,5 +1,5 @@
 .\app_console.o: Console\app_console.c
-.\app_console.o: Console\app_console.h
+.\app_console.o: .\Watchdog\app_watchdog.h
 .\app_console.o: ..\..\Source\include\FreeRTOS.h
 .\app_console.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\stddef.h
 .\app_console.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\stdint.h
@@ -11,6 +11,8 @@
 .\app_console.o: ..\..\Source\include\mpu_wrappers.h
 .\app_console.o: ..\..\Source\include\task.h
 .\app_console.o: ..\..\Source\include\list.h
+.\app_console.o: .\Watchdog\watchdog_health.h
+.\app_console.o: Console\app_console.h
 .\app_console.o: Console\console_protocol.h
 .\app_console.o: Console\console_config.h
 .\app_console.o: ..\..\Source\include\queue.h

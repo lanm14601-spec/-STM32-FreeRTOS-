@@ -1,6 +1,5 @@
 .\app_dht11.o: DHT11\app_dht11.c
-.\app_dht11.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\string.h
-.\app_dht11.o: DHT11\app_dht11.h
+.\app_dht11.o: .\Watchdog\app_watchdog.h
 .\app_dht11.o: ..\..\Source\include\FreeRTOS.h
 .\app_dht11.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\stddef.h
 .\app_dht11.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\stdint.h
@@ -12,6 +11,9 @@
 .\app_dht11.o: ..\..\Source\include\mpu_wrappers.h
 .\app_dht11.o: ..\..\Source\include\task.h
 .\app_dht11.o: ..\..\Source\include\list.h
+.\app_dht11.o: .\Watchdog\watchdog_health.h
+.\app_dht11.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\string.h
+.\app_dht11.o: DHT11\app_dht11.h
 .\app_dht11.o: DHT11\dht11_protocol.h
 .\app_dht11.o: DHT11\bsp_dht11.h
 .\app_dht11.o: DHT11\dht11_config.h

@@ -1,3 +1,4 @@
+#include "app_watchdog.h"
 #include <string.h>
 #include "app_dht11.h"
 #include "bsp_dht11.h"
@@ -96,6 +97,7 @@ static void DhtTask(void *parameter)
         g_dht_status = sample.status;
         g_dht_edges = sample.edges;
         (void)xQueueOverwrite(s_dht_queue, &sample);
+        App_Watchdog_Report(WDG_TASK_DHT);
         g_dht_stack_free = uxTaskGetStackHighWaterMark(NULL);
         /* Relative wait avoids rapid catch-up reads after a scheduling overrun. */
         vTaskDelay(pdMS_TO_TICKS(DHT11_INTERVAL_MS));
@@ -135,3 +137,4 @@ BaseType_t App_DHT11_GetLatest(DHT11_Sample *out)
     }
     return pdPASS;
 }
+

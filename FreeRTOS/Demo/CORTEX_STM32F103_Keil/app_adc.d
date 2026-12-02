@@ -1,10 +1,8 @@
 .\app_adc.o: ADC\app_adc.c
-.\app_adc.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\stdio.h
-.\app_adc.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\string.h
-.\app_adc.o: ADC\app_adc.h
-.\app_adc.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\stdint.h
+.\app_adc.o: .\Watchdog\app_watchdog.h
 .\app_adc.o: ..\..\Source\include\FreeRTOS.h
 .\app_adc.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\stddef.h
+.\app_adc.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\stdint.h
 .\app_adc.o: ..\CORTEX_STM32F103_Keil\FreeRTOSConfig.h
 .\app_adc.o: ..\..\Source\include\projdefs.h
 .\app_adc.o: ..\..\Source\include\portable.h
@@ -13,6 +11,10 @@
 .\app_adc.o: ..\..\Source\include\mpu_wrappers.h
 .\app_adc.o: ..\..\Source\include\task.h
 .\app_adc.o: ..\..\Source\include\list.h
+.\app_adc.o: .\Watchdog\watchdog_health.h
+.\app_adc.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\stdio.h
+.\app_adc.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\string.h
+.\app_adc.o: ADC\app_adc.h
 .\app_adc.o: .\DHT11\app_dht11.h
 .\app_adc.o: .\DHT11\dht11_protocol.h
 .\app_adc.o: .\OLED\app_display.h

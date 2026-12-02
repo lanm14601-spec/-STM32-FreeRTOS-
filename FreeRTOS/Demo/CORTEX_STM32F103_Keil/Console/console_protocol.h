@@ -2,7 +2,7 @@
 #define CONSOLE_PROTOCOL_H
 #include <stdint.h>
 #include "console_config.h"
-typedef enum { CMD_HELP = 0, CMD_STATUS, CMD_PAGE, CMD_LOG, CMD_PERIOD, CMD_ERROR } ConsoleKind;
+typedef enum { CMD_HELP = 0, CMD_STATUS, CMD_PAGE, CMD_ERROR } ConsoleKind;
 typedef enum { CONSOLE_OK = 0, CONSOLE_UNKNOWN, CONSOLE_SYNTAX, CONSOLE_RANGE,
                CONSOLE_LINE_LONG, CONSOLE_BAD_CHAR, CONSOLE_RX_LOSS } ConsoleError;
 typedef struct {
@@ -25,3 +25,4 @@ void ConsoleParser_Lost(ConsoleParser *parser);
 uint8_t ConsoleParser_Feed(ConsoleParser *parser, uint8_t byte, ConsoleCommand *out);
 const char *Console_ErrorName(ConsoleError error);
 #endif
+

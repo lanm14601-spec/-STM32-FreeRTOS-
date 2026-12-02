@@ -1,0 +1,16 @@
+.\app_watchdog.o: Watchdog\app_watchdog.c
+.\app_watchdog.o: Watchdog\app_watchdog.h
+.\app_watchdog.o: ..\..\Source\include\FreeRTOS.h
+.\app_watchdog.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\stddef.h
+.\app_watchdog.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\stdint.h
+.\app_watchdog.o: ..\CORTEX_STM32F103_Keil\FreeRTOSConfig.h
+.\app_watchdog.o: ..\..\Source\include\projdefs.h
+.\app_watchdog.o: ..\..\Source\include\portable.h
+.\app_watchdog.o: ..\..\Source\include\deprecated_definitions.h
+.\app_watchdog.o: ..\..\Source\include\../../Source/portable/RVDS/ARM_CM3/portmacro.h
+.\app_watchdog.o: ..\..\Source\include\mpu_wrappers.h
+.\app_watchdog.o: ..\..\Source\include\task.h
+.\app_watchdog.o: ..\..\Source\include\list.h
+.\app_watchdog.o: Watchdog\watchdog_health.h
+.\app_watchdog.o: Watchdog\bsp_watchdog.h
+.\app_watchdog.o: Watchdog\watchdog_config.h

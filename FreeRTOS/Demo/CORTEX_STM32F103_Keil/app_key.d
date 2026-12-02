@@ -1,5 +1,5 @@
 .\app_key.o: Key\app_key.c
-.\app_key.o: Key\app_key.h
+.\app_key.o: .\Watchdog\app_watchdog.h
 .\app_key.o: ..\..\Source\include\FreeRTOS.h
 .\app_key.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\stddef.h
 .\app_key.o: L:\keil5\keil5_app\ARM\ARMCC\Bin\..\include\stdint.h
@@ -11,6 +11,8 @@
 .\app_key.o: ..\..\Source\include\mpu_wrappers.h
 .\app_key.o: ..\..\Source\include\task.h
 .\app_key.o: ..\..\Source\include\list.h
+.\app_key.o: .\Watchdog\watchdog_health.h
+.\app_key.o: Key\app_key.h
 .\app_key.o: Key\key_logic.h
 .\app_key.o: Key\key_config.h
 .\app_key.o: Key\bsp_key.h

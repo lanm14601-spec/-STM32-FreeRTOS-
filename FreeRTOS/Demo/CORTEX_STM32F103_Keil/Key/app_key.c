@@ -1,8 +1,12 @@
+#include "app_watchdog.h"
 #include "app_key.h"
 #include "key_config.h"
 #include "bsp_key.h"
 #include "queue.h"
 
+volatile uint32_t g_key_pressed = 0U;
+volatile uint32_t g_key_armed = 0U;
+volatile uint32_t g_key_scan_count = 0U;
 static QueueHandle_t s_queue = NULL;
 static TaskHandle_t s_task = NULL;
 volatile uint32_t g_key_events = 0U;
@@ -69,6 +73,7 @@ static void KeyTask(void *parameter)
             }
         }
 
+        App_Watchdog_Report(WDG_TASK_KEY);
         g_key_stack_free = uxTaskGetStackHighWaterMark(NULL);
     }
 }
@@ -101,3 +106,4 @@ BaseType_t App_Key_Receive(KeyEvent *out, TickType_t wait_ticks)
     if ((out == NULL) || (s_queue == NULL)) return pdFAIL;
     return xQueueReceive(s_queue, out, wait_ticks);
 }
+

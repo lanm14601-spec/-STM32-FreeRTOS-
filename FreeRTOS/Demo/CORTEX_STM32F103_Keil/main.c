@@ -68,6 +68,7 @@
 #include "app_display.h"
 #include "app_key.h"
 #include "app_console.h"
+#include "app_watchdog.h"
 
 #include "semphr.h"
 
@@ -205,6 +206,7 @@ int main(void)
 {
     int result;
 
+    App_Watchdog_CaptureResetFlags();
     prvSetupHardware();
 
     result = App_DHT11_Create();
@@ -238,6 +240,10 @@ int main(void)
     {
         AppStop(500UL + (unsigned long)result);
     }
+
+    /* All application tasks allocated; start IWDG just before scheduler. */
+    result = App_Watchdog_Start();
+    if (result != 0) AppStop(600UL + (unsigned long)result);
 
     vTaskStartScheduler();
 
@@ -324,5 +330,6 @@ void assert_failed( unsigned char* pcFile, unsigned long ulLine )
 	}
 }
 #endif
+
 
 
